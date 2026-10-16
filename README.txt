@@ -224,3 +224,36 @@ Every page now opens with a commented block:
 Change members there and it updates the animated counter, the robot
 speech bubble, the chatbot answer and the stat strip together. The
 member count went 60 -> 250 in this build.
+
+═══════════════════════════════════════════════════════════════
+ROUND 3 CHANGES
+═══════════════════════════════════════════════════════════════
+
+1 · SCROLL FILM AT THE TOP OF THE HOMEPAGE
+──────────────────────────────────────────
+index.html now opens on a black screen with "Scroll down". Scrolling
+brings the DAC eye up out of the black, and the film then moves only
+when you scroll: down pushes into the eye and through the tunnel, up
+plays it backwards. Five headlines blur in and out on the way, then
+the website slides up over the film like a sheet. No loading screen,
+no skip button, no counters. Built with Framer Motion.
+
+New / changed files to upload with everything else:
+   assets/intro/                  (the film as frames, ~9.5 MB total;
+                                   a desktop loads 7.6 MB, a phone 1.9 MB)
+   assets/css/intro.css
+   assets/js/intro.js
+   assets/vendor/framer-motion/
+   package.json · package-lock.json · scripts/ · .gitignore
+Delete from the repo if it's there:  assets/video/
+
+Watch it from the top any time:   index.html?intro=1
+Settings: search index.html for   window.DAC_INTRO
+Details: EDITING_GUIDE.md section 7.
+
+2 · STARTUP & INCUBATION  ->  AI VENTURE STUDIO (AVS)
+──────────────────────────────────────────────────────
+Renamed on departments.html, the homepage departments card, the
+homepage "What you get" card, the chatbot's team answer, and the
+department choice on join-dac.html. New join applications arrive in
+the sheet as "AI Venture Studio (AVS)" - older rows keep the old name.

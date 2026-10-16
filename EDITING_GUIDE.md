@@ -8,8 +8,12 @@ confusion.
 
 ## 1. What you're looking at
 
-Eight standalone HTML pages, plus a shared `assets/` folder. No build step, no `npm install`, no framework to
+Eight standalone HTML pages, plus a shared `assets/` folder. No build step and no framework to
 learn. Edit a file, commit, push — GitHub Pages redeploys in about two minutes.
+
+(There is now a `package.json`, but only to keep Framer Motion up to date — see
+section 7. The live site never needs `npm install`; the file it uses is already
+copied into `assets/vendor/`.)
 
 | File | What it is |
 |---|---|
@@ -191,12 +195,16 @@ assets/
     page-<name>.css       per-page styles; loads AFTER site.css and wins
     chatbot.css           chat bubble
     subscribe.css         subscribe tab
+    intro.css             homepage scroll film
   js/
     config.js             THE NUMBERS AND LINKS. Edit here first.
     site.js               nav, reveal-on-scroll, burger menu, cookie bar
                           (the seven hand-written pages; index.html has its own)
     chatbot.js            chat bubble + its knowledge base
     subscribe.js          subscribe tab
+    intro.js              homepage scroll film (frames follow the scroll)
+  intro/                  the film as still frames: desktop/, mobile/, frames.js
+  vendor/framer-motion/   Framer Motion's browser build (copied from npm)
   img/                    dac-logo.png, dac-mark.png
   robot/dac-robot.glb     the robot model (the bundle embeds its own copy;
                           this file is kept for future use)
@@ -240,3 +248,89 @@ Wait 1–3 minutes, then hard-refresh aicelldgu.in.
 
 `CNAME` is what points the repo at the domain. **Never delete it.** If
 `git status` ever shows CNAME as deleted, stop and restore it.
+
+---
+
+## 7. The homepage scroll film
+
+The homepage opens on a plain black screen with "Scroll down" and a small
+animated arrow. Scrolling brings the eye up out of the black, and from there
+the film moves only when you scroll. Scroll down and the camera pushes into
+the eye, through the pupil and down the tunnel; scroll up and it plays
+backwards. Five headlines blur in and out on the way ("Seeing is the first
+step." → "Building is the next." → "Learn. Build. Innovate." → "250+ minds.
+One cell." → "Welcome to the DGU AI Cell."), and at the end the website slides
+up over the film like a sheet.
+
+Under the hood it is not a playing video. The video was cut into still frames
+(`assets/intro/desktop/` and `assets/intro/mobile/`) and a canvas pinned to the
+screen paints whichever frame matches how far down you are. The frame trails
+your scroll by about 0.12 s and blends neighbouring frames, which is what makes
+a chunky mouse wheel feel smooth.
+
+There's no loading screen: the frames load while the visitor is looking at
+the black opening, first frame first. Desktops load ~7.6 MB of frames, phones
+~1.9 MB (a 9:16 crop, every second frame).
+
+Visitors land on the hero instead of the film when:
+- they come from another DAC page (Departments → Home, say) — the film is
+  still there if they scroll up
+- the URL points at a section (`index.html#events`) or has `?intro=0`
+- they press Reload or Back while down in the site — they're put back where
+  they were (from the middle of the film, it starts again from black)
+
+And there's no film at all for visitors whose device asks for reduced motion
+or is in data-saver mode; the page is exactly as it was before.
+
+| I want to... | Do this |
+|---|---|
+| Turn it off / on | `enabled` in `window.DAC_INTRO` in the `<head>` of `index.html` |
+| Make it longer or shorter to scroll | `length` in the same block (5 = five screen-heights) |
+| Change when each part of the film shows | `timeline` in the same block — pairs of [scroll 0–1, video second] |
+| Change a headline's words | the `.dac-intro__beat` blocks right after `<body>` |
+| Change when a headline shows | its `data-range="a b c d"` (in from a to b, out from c to d) |
+| Watch it from the top again | open `index.html?intro=1` |
+| Change colours / layout | `assets/css/intro.css` |
+| Change behaviour | `assets/js/intro.js` |
+
+**Swapping in a new video.** You need ffmpeg installed
+(https://ffmpeg.org/download.html), then from the repo folder:
+
+```cmd
+node scripts/make-intro-frames.mjs C:\path\to\new-video.mp4
+```
+
+Add a number of seconds at the end to use only the start of the video (this
+one uses `9`, because the last second is black). It rebuilds both frame
+folders and `assets/intro/frames.js`. Then re-check `timeline` and the
+headline ranges, because a new video has its moments in different places.
+
+**Framer Motion.** The animations use Framer Motion's framework-free build
+(`assets/vendor/framer-motion/framer-motion.dom.js`, exposes `window.Motion`).
+It is installed through npm and pinned in `package.json`. To upgrade:
+
+```cmd
+npm install --save-exact framer-motion@<new version>
+```
+
+That re-copies the browser file into `assets/vendor/framer-motion/` on its own
+(`scripts/vendor-motion.mjs`). Commit that folder; `node_modules/` stays out of
+git (`.gitignore`). If the Framer Motion file ever fails to load, the film still
+works; only the fades lose their easing. If the intro files fail to load at all,
+the page quietly shows the site as it was before.
+
+## 8. Department names
+
+The five departments are named in four places. Rename in all of them:
+
+| Where | Search for |
+|---|---|
+| `departments.html` — strip, section, meta description | the old name |
+| `index.html` — homepage departments card | `dsx-dept` |
+| `index.html` — "What you get" card + chatbot team answer | the old name |
+| `join-dac.html` — the department radio buttons | `name="dept"` |
+
+The Startup & Incubation department is now **AI Venture Studio (AVS)**. Its
+section on `departments.html` has the anchor `#ai-venture-studio`; the old
+`#startup-incubation` still works so links shared before the rename don't break.
+Applications from `join-dac.html` now arrive in the sheet as `AI Venture Studio (AVS)`.

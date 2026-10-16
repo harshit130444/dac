@@ -1,0 +1,14 @@
+{
+  "name": "dac-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DAC — DGU AI Cell website (static, served by GitHub Pages)",
+  "scripts": {
+    "postinstall": "node scripts/vendor-motion.mjs",
+    "vendor": "node scripts/vendor-motion.mjs",
+    "intro:frames": "node scripts/make-intro-frames.mjs"
+  },
+  "dependencies": {
+    "framer-motion": "13.5.1"
+  }
+}
