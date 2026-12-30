@@ -226,22 +226,6 @@
               <div class="err">Please enter your enrollment number</div>
             </div>
 
-            <div class="f" id="f-dept">
-              <label>Which department? <i>*</i></label>
-              <div class="dpick" id="dpick">
-                <label><input type="radio" name="dept" value="Industry Relations"/><span class="rd"></span><span><span class="dt">Industry Relations</span><span class="dd">Partnerships, MoUs, internship and guest-speaker pipelines.</span></span></label>
-                <label><input type="radio" name="dept" value="Research &amp; Development"/><span class="rd"></span><span><span class="dt">Research &amp; Development</span><span class="dd">Project teams, papers, prototypes and the shared codebase.</span></span></label>
-                <label><input type="radio" name="dept" value="AI Venture Studio (AVS)"/><span class="rd"></span><span><span class="dt">AI Venture Studio (AVS)</span><span class="dd">Validating ideas, mentors, pitch prep and demo days.</span></span></label>
-                <label><input type="radio" name="dept" value="Events, Workshops &amp; Seminars"/><span class="rd"></span><span><span class="dt">Events, Workshops &amp; Seminars</span><span class="dd">DACathon and every session — planning, venue, run-of-show.</span></span></label>
-                <label><input type="radio" name="dept" value="PR Management (Social Media)"/><span class="rd"></span><span><span class="dt">PR Management (Social Media)</span><span class="dd">Instagram, LinkedIn, posters, reels, recaps and press notes.</span></span></label>
-              </div>
-              <p class="dpick-note">
-                You'll mostly work inside this one, but members regularly help across
-                departments. Not sure yet? <a href="./departments.html">Read what each one does</a>.
-              </p>
-              <div class="err">Please pick the department you'd like to join</div>
-            </div>
-
             <label class="consent" id="consent">
               <input type="checkbox" id="consentCb"/>
               <span class="bx"></span>
@@ -419,15 +403,6 @@ const good = id => $('f-' + id)?.classList.remove('bad');
 ['fname','lname','email','phone','branch','erp'].forEach(id => $(id).oninput = () => good(id));
 $('year').onchange = () => good('year');
 
-/* department picker — single choice, paints the selected card */
-document.querySelectorAll('#dpick input').forEach(r => {
-  r.onchange = () => {
-    document.querySelectorAll('#dpick label').forEach(l => l.classList.remove('on'));
-    if (r.checked) r.closest('label').classList.add('on');
-    good('dept');
-  };
-});
-
 function validateAll() {
   let ok = true, first = null;
   const fail = id => { bad(id); ok = false; if (!first) first = $('f-' + id); };
@@ -444,7 +419,6 @@ function validateAll() {
   if (!$('year').value) fail('year'); else good('year');
   if (!$('branch').value.trim()) fail('branch'); else good('branch');
   if (!$('erp').value.trim()) fail('erp'); else good('erp');
-  if (!document.querySelector('#dpick input:checked')) fail('dept'); else good('dept');
 
   if (!cCb.checked) {
     $('consentErr').classList.add('on');
@@ -488,7 +462,7 @@ function submit() {
     "Year":          $('year').value,
     "Programme":     $('branch').value.trim(),
     "Enrollment No": $('erp').value.trim(),
-    "Department":    (document.querySelector('#dpick input:checked') || {}).value || '',
+    "Department":    '',   // no longer asked; kept so the sheet columns stay aligned
     "Fee Consent":   "Yes",
     "Submitted At":  new Date().toLocaleString()
   };
