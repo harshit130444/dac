@@ -1,0 +1,32 @@
+/* DAC LABS BUTTON - header (far right) and phone menu, on every page.
+   The link and label live in each page; the look lives here. */
+a.dacx-labs,.menu-list a.dacx-labs{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  overflow:hidden;flex-shrink:0;padding:.55rem .9rem;border:0;border-radius:999px;color:#fff;text-decoration:none;
+  font-size:13px;font-weight:600;line-height:1.35;white-space:nowrap;
+  background:linear-gradient(110deg,#5b16d0,#8f1ae6 60%,#a81ff5);
+  box-shadow:0 6px 18px -6px rgba(176,38,255,.65),inset 0 1px 0 rgba(255,255,255,.28);
+  transition:transform .2s,box-shadow .2s}
+a.dacx-labs:hover,.menu-list a.dacx-labs:hover{color:#fff;transform:translateY(-1px);
+  box-shadow:0 10px 26px -6px rgba(176,38,255,.85),inset 0 1px 0 rgba(255,255,255,.28)}
+a.dacx-labs:focus-visible{outline:2px solid #5b16d0;outline-offset:3px}
+a.dacx-labs svg{width:15px;height:15px;flex-shrink:0;transition:transform .3s}
+a.dacx-labs:hover svg{transform:rotate(-14deg)}
+.menu-list a.dacx-labs span{color:inherit}
+
+/* a soft shine that passes over the button every few seconds */
+a.dacx-labs::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);animation:dacxLabs 5s ease-in-out infinite}
+@keyframes dacxLabs{0%,70%{left:-60%}100%{left:130%}}
+
+/* phone menu: full-width version */
+a.dacx-labs-m,.menu-list a.dacx-labs-m{display:flex;padding:.95rem 1.5rem;font-size:15px}
+.menu-list a.dacx-labs-m{margin-top:.75rem}
+a.dacx-labs-m svg{width:18px;height:18px}
+
+/* smaller laptops: drop the "DGU AI CELL" tag beside the logo to make room */
+@media(min-width:1180px) and (max-width:1499px){.dacx-nav .dacx-sub,.nav-in .brand i{display:none!important}}
+
+/* very small phones: the logo already links home, so hide the back arrow */
+@media(max-width:374px){.nav-act .ghost{display:none}}
+
+@media(prefers-reduced-motion:reduce){a.dacx-labs::after{animation:none;display:none}a.dacx-labs,a.dacx-labs svg{transition:none}}
